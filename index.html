@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: #eee5f7;
+
+    background:
+        radial-gradient(circle at 20% 20%, #54258a 0%, transparent 30%),
+        radial-gradient(circle at 80% 80%, #3b1764 0%, transparent 30%),
+        #10091a;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* subtle background glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #8d4bd1;
+    opacity: .08;
+    filter: blur(120px);
+    border-radius: 50%;
+    top: -150px;
+    right: -150px;
+}
+
+/* MAIN CARD */
+
+.card {
+    width: 100%;
+    max-width: 850px;
+    padding: 70px 60px;
+
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.08);
+
+    text-align: center;
+
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TOP */
+
+.small {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #b993d8;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 9vw, 90px);
+    font-weight: 500;
+    line-height: .95;
+}
+
+h1 span {
+    display: block;
+    color: #b77be5;
+    font-style: italic;
+}
+
+.intro {
+    max-width: 520px;
+    margin: 25px auto;
+    color: #bdb1c8;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* DIVIDER */
+
+.divider {
+    width: 80px;
+    height: 1px;
+    background: #a56dd0;
+    margin: 35px auto;
+}
+
+/* BUTTON */
+
+button {
+    border: 1px solid #9c63c8;
+    background: rgba(156,99,200,.12);
+    color: #eee5f7;
+
+    padding: 13px 27px;
+    border-radius: 50px;
+
+    font-family: inherit;
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+button:hover {
+    background: #9254c4;
+    box-shadow: 0 0 25px rgba(159,91,214,.3);
+    transform: translateY(-3px);
+}
+
+/* LETTER */
+
+.letter {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    transition:
+        max-height .8s ease,
+        opacity .5s ease,
+        margin-top .5s ease;
+}
+
+.letter.show {
+    max-height: 800px;
+    opacity: 1;
+    margin-top: 40px;
+}
+
+.letter-box {
+    text-align: left;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    background: rgba(0,0,0,.15);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.letter-title {
+    text-align: center;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+
+    color: #d4a8f0;
+
+    margin-bottom: 25px;
+}
+
+.message {
+    color: #c9bfce;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.signature {
+    margin-top: 25px;
+    text-align: right;
+
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+
+    color: #b77be5;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #76687e;
+}
+
+.heart {
+    color: #b77be5;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 50px 25px;
+    }
+
+    .letter-box {
+        padding: 25px 20px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="small">
+        a little something for you
+    </div>
+
+    <!-- CHANGE THE NAME HERE -->
+    <h1>
+        Happy Birthday,
+        <span>Kazz ♡</span>
+    </h1>
+
+    <p class="intro">
+        Some people deserve more than just a simple
+        "Happy Birthday" message, so I made this
+        little page just for youu mwa only for you and Hayley.
+    </p>
+
+    <div class="divider"></div>
+
+    <button onclick="openLetter()">
+        Open my letter ♡
+    </button>
+
+
+    <!-- LETTER -->
+
+    <div class="letter" id="letter">
+
+        <div class="letter-box">
+
+            <div class="letter-title">
+                A little message for you
+            </div>
+
+            <!--
+            ======================================
+            WRITE YOUR MESSAGE HERE
+            ======================================
+            -->
+
+            <div class="message">
+
+Dear Kashadee,
+
+Happy birthday pooooooooooooooo!! ♡
+my poem 4 youuuuuuuuu
+Si Kassadee ay birthday na,
+Kaya lahat ngayon ay masaya.
+Food sa harap, Smile sa mukha.
+Isang taon na naman ang nadagdag
+dahil ikaw ay tumatandag
+HElp
+Kaya Kassadee, enjoy your day
+Walang stress, just laugh and play wowch
+At sana all your wishes come true today!!!!!!!!!!tapos na☺️
+
+I hope you have the most wonderful day ever! I hope this year brings you so many
+beautiful memories, opportunities,
+and reasons to smile. Sana masarap handa niyo sa birthday ninyo ha eh easdfasda ha ha 
+penge pls char. I HOPEEEEEE all your wishes come true, and that you are surrouneded by love, laughter, and happiness.
+Thank you for being such an amazing friend, and I hope you know how much
+you are appreciated.
+
+Happy birthday once again! Kaz mwaaaaaaa💜
+
+            </div>
+
+            <div class="signature">
+                — Shahhaa ♡
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+        made with <span class="heart">♥</span> just for you my kaka char Kaz*
+    </div>
+
+</div>
+
+
+<script>
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+    const button = document.querySelector("button");
+
+    letter.classList.toggle("show");
+
+    if (letter.classList.contains("show")) {
+        button.innerHTML = "Close my letter ♡";
+    } else {
+        button.innerHTML = "Open my letter ♡";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
